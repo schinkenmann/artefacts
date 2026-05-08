@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>art(e)facts Festival 2026 — 18+19 July · Köln</title>
+<meta name="description" content="art(e)facts Festival 2026 — 48H Kunst & Kultur. 18 + 19 Juli, Park Café Köln. Open Air & Indoor. House · Techno · Art · Skate · Film." />
+<meta property="og:title" content="art(e)facts Festival 2026" />
+<meta property="og:description" content="48H Kunst & Kultur · 18+19 Juli 2026 · Park Café Köln" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bowlby+One&display=swap" rel="stylesheet">
+
+<style>
+/* ============ RESET & ROOT ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+:root{
+  /* DAY palette — taken from the festival graphics */
+  --bg:#ffd400;
+  --bg-2:#ff3a1a;
+  --ink:#0a0a0a;
+  --hi:#ffe600;
+  --accent:#ff3a1a;
+  --paper:#fff7d6;
+  --grid:rgba(0,0,0,0.08);
+  --line:#000;
+  --glow: 0 0 0 transparent;
+  --mode-x: -30%;
+  --shadow-color: rgba(0,0,0,0.85);
+  --noise-opacity: 0.18;
+}
+html.night{
+  --bg:#0a0a0a;
+  --bg-2:#120006;
+  --ink:#fff7d6;
+  --hi:#ffe600;
+  --accent:#ff2d5e;
+  --paper:#0a0a0a;
+  --grid:rgba(255,230,0,0.06);
+  --line:#ffe600;
+  --glow: 0 0 30px rgba(255,230,0,0.45);
+  --mode-x: 130%;
+  --shadow-color: rgba(255,230,0,0.6);
+  --noise-opacity: 0.06;
+}
+
+html,body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:16px;
+  line-height:1.5;
+  transition: background .9s cubic-bezier(.7,0,.2,1), color .9s cubic-bezier(.7,0,.2,1);
+  cursor:none;
+}
+@media (max-width: 800px){
+  html,body{cursor:auto;}
+}
+
+/* ============ NOISE / GRAIN OVERLAY ============ */
+.grain{
+  position:fixed;inset:-50%;
+  pointer-events:none;
+  z-index:50;
+  opacity:var(--noise-opacity);
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.6s steps(6) infinite;
+  transition: opacity .9s;
+}
+html.night .grain{ mix-blend-mode:screen; }
+@keyframes grain{
+  0%{transform:translate(0,0)}
+  20%{transform:translate(-3%,2%)}
+  40%{transform:translate(2%,-3%)}
+  60%{transform:translate(-2%,1%)}
+  80%{transform:translate(3%,-1%)}
+  100%{transform:translate(0,0)}
+}
+
+/* ============ ANIMATED BACKGROUND ============ */
+#bgCanvas{
+  position:fixed;inset:0;
+  width:100%;height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+.bg-gradient{
+  position:fixed;inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 110%, var(--bg-2) 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg) 45%, var(--bg-2) 100%);
+  transition: background .9s cubic-bezier(.7,0,.2,1);
+}
+html.night .bg-gradient{
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 90%, rgba(255,45,94,.18) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 50% at 20% 30%, rgba(255,230,0,.12) 0%, transparent 60%),
+    linear-gradient(180deg, #0a0a0a 0%, #15000a 100%);
+}
+
+/* ============ CUSTOM CURSOR ============ */
+.cursor{
+  position:fixed;
+  top:0;left:0;
+  width:46px;height:46px;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition: width .25s, height .25s, opacity .25s;
+  mix-blend-mode:difference;
+}
+.cursor svg{width:100%;height:100%;animation: spin 8s linear infinite;}
+.cursor.hot{width:78px;height:78px;}
+.cursor.click{width:30px;height:30px;}
+@keyframes spin{ to{ transform:rotate(360deg) } }
+@media (max-width: 800px){ .cursor{display:none;} }
+
+/* ============ TOP NAV ============ */
+nav.topnav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:80;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 28px;
+  font-family:'Archivo Black',sans-serif;
+  font-size:13px;
+  letter-spacing:.06em;
+  mix-blend-mode:difference;
+  color:#fff;
+}
+nav.topnav .nav-mark{
+  display:flex;gap:14px;align-items:center;
+}
+nav.topnav .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:#fff;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.6);opacity:.4}
+}
+nav.topnav .nav-right{display:flex;gap:22px;align-items:center}
+nav.topnav .nav-right a{color:inherit;text-decoration:none;position:relative}
+nav.topnav .nav-right a::after{
+  content:'';position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+nav.topnav .nav-right a:hover::after{transform:scaleX(1);}
+@media (max-width:680px){
+  nav.topnav{padding:14px 16px;font-size:11px}
+  nav.topnav .nav-right{gap:14px}
+  nav.topnav .nav-right .nav-hide-sm{display:none}
+}
+
+/* ============ DAY / NIGHT TOGGLE ============ */
+.mode-toggle{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);
+  z-index:90;
+  display:flex;align-items:center;gap:0;
+  background:rgba(0,0,0,0.85);
+  padding:6px;
+  border-radius:999px;
+  border:2px solid var(--ink);
+  font-family:'Archivo Black',sans-serif;
+  font-size:11px;letter-spacing:.12em;
+  user-select:none;
+  cursor:none;
+}
+html.night .mode-toggle{ background:rgba(255,230,0,0.15); border-color:var(--hi); }
+.mode-toggle button{
+  position:relative;z-index:2;
+  background:transparent;border:0;
+  color:#fff;
+  padding:8px 18px;
+  border-radius:999px;
+  cursor:none;
+  font:inherit;letter-spacing:inherit;
+  transition: color .4s;
+}
+@media (max-width:800px){ .mode-toggle button{ cursor:pointer; } .mode-toggle{cursor:pointer} }
+.mode-toggle button.active{ color:#000; }
+html.night .mode-toggle button{ color:#ffe600; }
+html.night .mode-toggle button.active{ color:#000; }
+.mode-toggle .slider{
+  position:absolute;top:6px;bottom:6px;
+  width:calc(50% - 6px);
+  background:var(--hi);
+  border-radius:999px;
+  transition: transform .5s cubic-bezier(.7,0,.2,1);
+  z-index:1;
+  left:6px;
+}
+html.night .mode-toggle .slider{ transform: translateX(100%); }
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding: 90px 28px 60px;
+  overflow:hidden;
+  z-index:2;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:30px;align-items:center;
+}
+@media (min-width: 980px){
+  .hero-grid{
+    grid-template-columns: 1.1fr 1fr;
+    gap:60px;
+  }
+}
+
+/* logo container */
+.logo-block{
+  position:relative;
+  z-index:3;
+}
+.eyebrow{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  font-family:'Archivo Black',sans-serif;
+  font-size:12px;letter-spacing:.18em;
+  margin-bottom:24px;
+  text-transform:uppercase;
+}
+.eyebrow .ticker{
+  background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:2px;
+}
+html.night .eyebrow .ticker{ background:var(--hi);color:#000; }
+.eyebrow .blink{ animation: blink 1s steps(2) infinite }
+@keyframes blink{ 50%{opacity:0} }
+
+/* ============ SPRAY PAINT LOGO ============ */
+.logo {
+  position:relative;
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 900;
+  font-size: clamp(56px, 13vw, 184px);
+  line-height: .85;
+  letter-spacing:-.03em;
+  color: var(--ink);
+  text-transform:lowercase;
+  margin: 0;
+  filter: url(#sprayPaint);
+  display:inline-block;
+  padding: 0 6px;
+  white-space:nowrap;
+}
+.logo-wrap{
+  position:relative;
+  display:inline-block;
+}
+.logo-wrap::before{
+  content:'';
+  position:absolute;
+  inset:-14px -10px;
+  background: var(--hi);
+  filter: blur(22px);
+  z-index:-1;
+  opacity:.95;
+  border-radius:8px;
+  animation: glowPulse 3s ease-in-out infinite alternate;
+}
+@keyframes glowPulse{
+  0%{ opacity:.7; transform:scale(.97); }
+  100%{ opacity:1; transform:scale(1.03); }
+}
+html.night .logo-wrap::before{
+  background: var(--hi);
+  opacity: .85;
+  filter: blur(28px);
+}
+
+.logo-meta{
+  display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;
+  margin-top: 22px;
+  font-family:'Archivo Black',sans-serif;
+}
+.logo-meta .tag48{
+  background:var(--hi);color:#000;
+  padding:6px 12px;
+  font-size: clamp(14px,2.4vw,22px);
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.logo-meta .city{
+  font-size: clamp(14px,2.4vw,22px);
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+
+/* ============ BIG DATE STAMP ============ */
+.date-stamp{
+  margin-top:30px;
+  display:inline-block;
+  background:var(--hi);
+  padding:14px 22px 16px;
+  position:relative;
+  transform:rotate(-1.2deg);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.date-stamp::before, .date-stamp::after{
+  content:'';position:absolute;
+  background:var(--hi);
+  z-index:-1;
+}
+.date-stamp::before{ inset:-3px 4px; transform:rotate(.8deg); opacity:.6; }
+.date-stamp .num{
+  font-family:'Archivo Black',sans-serif;
+  font-size: clamp(38px,7vw,82px);
+  line-height: .9;
+  color:#000;
+  letter-spacing:-.02em;
+}
+.date-stamp .sub{
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size: clamp(12px, 1.6vw, 16px);
+  color:#000;
+  letter-spacing:.1em;
+  margin-top:4px;
+  text-transform:uppercase;
+}
+
+/* ============ CTA BUTTONS ============ */
+.cta-row{
+  margin-top:38px;
+  display:flex;flex-wrap:wrap;gap:14px;
+}
+.btn{
+  cursor:none;
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Archivo Black',sans-serif;
+  font-size:14px;
+  letter-spacing:.12em;
+  padding:18px 26px;
+  text-transform:uppercase;
+  text-decoration:none;
+  position:relative;
+  border:3px solid var(--ink);
+  background:var(--hi);
+  color:#000;
+  transition: transform .25s cubic-bezier(.5,1.5,.5,1), background .3s, color .3s;
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow:hidden;
+  isolation:isolate;
+}
+.btn .arrow{
+  display:inline-block;transition:transform .35s cubic-bezier(.7,0,.2,1);
+  font-family:monospace;font-weight:700;
+}
+.btn:hover{
+  transform: translate(-3px,-3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+.btn:hover .arrow{ transform: translateX(6px) rotate(-12deg); }
+.btn:active{ transform: translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
+.btn::before{
+  content:'';position:absolute;inset:0;background:var(--accent);
+  transform: translateY(101%);
+  transition: transform .35s cubic-bezier(.7,0,.2,1);
+  z-index:-1;
+}
+.btn:hover::before{ transform: translateY(0); }
+.btn:hover{ color:var(--bg); }
+.btn.secondary{
+  background:transparent;
+  color:var(--ink);
+}
+.btn.secondary::before{ background:var(--ink); }
+.btn.secondary:hover{ color:var(--bg); }
+@media (max-width:800px){
+  .btn{ cursor:pointer; }
+}
+
+/* ============ 3D CANVAS ============ */
+.three-wrap{
+  position:relative;
+  aspect-ratio: 1/1;
+  width:100%;
+  max-width:560px;
+  justify-self:center;
+  z-index:2;
+}
+@media (min-width:980px){
+  .three-wrap{ max-width:none; }
+}
+#three{
+  width:100%;height:100%;
+  display:block;
+  cursor:grab;
+}
+#three:active{cursor:grabbing}
+.three-label{
+  position:absolute;left:0;bottom:-6px;
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;opacity:.55;
+  pointer-events:none;
+}
+.three-corners{
+  position:absolute;inset:0;pointer-events:none;
+}
+.three-corners span{
+  position:absolute;width:18px;height:18px;
+  border:2px solid var(--ink);
+}
+.three-corners span:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.three-corners span:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.three-corners span:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.three-corners span:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  overflow:hidden;white-space:nowrap;
+  border-top:3px solid var(--ink);
+  border-bottom:3px solid var(--ink);
+  background:var(--ink);
+  color:var(--bg);
+  font-family:'Archivo Black',sans-serif;
+  font-size: clamp(28px,5vw,60px);
+  letter-spacing:-.01em;
+  padding:14px 0;
+  position:relative;
+  z-index:5;
+}
+html.night .marquee{ background:var(--hi); color:#000; }
+.marquee-track{
+  display:inline-flex;gap:40px;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track span{padding-right:40px;text-transform:uppercase;display:flex;align-items:center;gap:40px}
+.marquee-track .star{ color: var(--accent); font-family:'Bowlby One',sans-serif }
+@keyframes marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.marquee.reverse .marquee-track{ animation-direction: reverse; animation-duration: 38s; }
+
+/* ============ SECTIONS ============ */
+section{ position:relative; z-index:2; }
+.section{
+  padding: 80px 28px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.section-h{
+  font-family:'Archivo Black',sans-serif;
+  font-size: clamp(40px, 8vw, 110px);
+  line-height:.9;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  margin-bottom: 30px;
+}
+.section-h em{
+  font-style:normal;
+  background: var(--hi);
+  color:#000;
+  padding: 0 12px;
+  display:inline-block;
+  transform:rotate(-1deg);
+}
+
+/* ============ DAY / NIGHT EXPERIENCE SPLIT ============ */
+.split{
+  display:grid;
+  grid-template-columns:1fr;
+  border:3px solid var(--ink);
+  background:var(--ink);
+  gap:3px;
+}
+@media (min-width: 800px){
+  .split{ grid-template-columns:1fr 1fr; }
+}
+.split .panel{
+  padding: 40px 30px;
+  position:relative;
+  overflow:hidden;
+  min-height: 480px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.split .panel.day{ background: linear-gradient(160deg, #ffe600 0%, #ff7a00 100%); color:#000; }
+.split .panel.night{ background: linear-gradient(160deg, #110018 0%, #2a0010 100%); color:#fff7d6; }
+
+.split .panel h3{
+  font-family:'Archivo Black',sans-serif;
+  font-size: clamp(36px, 6vw, 78px);
+  line-height:.9;
+  margin-bottom:20px;
+  text-transform:uppercase;
+  letter-spacing:-.02em;
+}
+.split .panel ul{
+  list-style:none;
+  font-family:'Space Mono',monospace;
+  font-size:15px;
+  line-height:1.9;
+  font-weight:700;
+}
+.split .panel ul li{
+  display:flex;gap:10px;align-items:flex-start;
+  border-bottom:1px dashed currentColor;
+  padding:8px 0;
+}
+.split .panel ul li::before{
+  content:'⬢';
+  flex-shrink:0;
+}
+.split .panel.night ul li::before{ content:'◉'; color:#ffe600 }
+.split .panel .pclock{
+  font-family:'Archivo Black',sans-serif;
+  font-size: clamp(40px, 6vw, 90px);
+  letter-spacing:-.02em;
+  margin-bottom:12px;
+}
+.split .panel .pclock span{ opacity:.4 }
+.split .panel-deco{
+  position:absolute;pointer-events:none;
+  width:60%;height:60%;
+  right:-10%;top:-10%;
+  opacity:.25;
+  mix-blend-mode:multiply;
+}
+.split .panel.night .panel-deco{ mix-blend-mode:screen; opacity:.35 }
+
+/* ============ INFO GRID ============ */
+.info-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+.info-card{
+  border:3px solid var(--ink);
+  padding:24px 22px;
+  background: var(--paper);
+  position:relative;
+  transition: transform .25s, background .9s;
+}
+html.night .info-card{ background: rgba(255,230,0,0.03); }
+.info-card:hover{
+  transform: translate(-3px,-3px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.info-card .label{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  opacity:.6;
+  margin-bottom:8px;
+}
+.info-card .value{
+  font-family:'Archivo Black',sans-serif;
+  font-size: clamp(18px, 2.4vw, 26px);
+  letter-spacing:-.01em;
+  line-height:1.05;
+}
+.info-card .extra{
+  margin-top:10px;
+  font-size:13px;font-weight:700;
+}
+
+/* ============ FOOTER ============ */
+footer{
+  position:relative;z-index:3;
+  background:var(--ink);
+  color:var(--bg);
+  padding:60px 28px 24px;
+  border-top: 3px solid var(--ink);
+}
+html.night footer{ background:#000; color:#ffe600 }
+footer .foot-grid{
+  max-width:1300px;margin:0 auto;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:30px;
+}
+@media (min-width: 800px){
+  footer .foot-grid{ grid-template-columns: 2fr 1fr 1fr; }
+}
+footer h4{
+  font-family:'Archivo Black',sans-serif;
+  font-size:16px;letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom: 14px;
+}
+footer a{ color:inherit;text-decoration:none;display:block;padding:4px 0;font-size:14px;font-weight:700; }
+footer a:hover{ color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+footer .biglogo{
+  font-family:'Archivo Black',sans-serif;
+  font-size: clamp(50px,11vw,140px);
+  line-height:.85;letter-spacing:-.03em;
+  text-transform:lowercase;
+  margin-bottom:14px;
+}
+footer .biglogo span{ background:var(--hi);color:#000;padding:0 10px; }
+footer .legal{
+  max-width:1300px;margin:50px auto 0;
+  border-top:1px solid currentColor;
+  padding-top:18px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;
+}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal{ opacity:0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.7,0,.2,1); }
+.reveal.in{ opacity:1; transform:none; }
+
+/* ============ FLOATING STICKERS ============ */
+.sticker{
+  position:absolute;pointer-events:none;
+  font-family:'Archivo Black',sans-serif;
+  background: var(--hi);color:#000;
+  padding:8px 14px;
+  text-transform:uppercase;
+  font-size: 13px;letter-spacing:.1em;
+  border:3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  z-index:4;
+}
+.sticker.s1{ top: 18%; right: 4%; transform: rotate(8deg); animation: bob 4s ease-in-out infinite; }
+.sticker.s2{ bottom: 14%; left: 4%; transform: rotate(-6deg); background:var(--accent); color:var(--bg); animation: bob 5s ease-in-out infinite reverse; }
+@keyframes bob{
+  0%,100%{ transform: var(--initial-rot, rotate(0)) translateY(0) }
+  50%{ transform: var(--initial-rot, rotate(0)) translateY(-12px) }
+}
+.sticker.s1{ --initial-rot: rotate(8deg) }
+.sticker.s2{ --initial-rot: rotate(-6deg) }
+@media (max-width:980px){ .sticker{ display:none } }
+
+/* ============ INTRO SCREEN ============ */
+.intro{
+  position:fixed;inset:0;z-index:9999;
+  background: var(--ink);
+  color: var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  font-family:'Archivo Black',sans-serif;
+  text-transform:uppercase;
+  transition: opacity .8s, transform .8s;
+}
+.intro.gone{ opacity:0; transform: translateY(-100%); pointer-events:none; }
+.intro .pct{
+  font-size: clamp(60px,14vw,180px);
+  letter-spacing:-.03em;line-height:.85;
+}
+.intro .txt{
+  font-family:'Space Mono',monospace;
+  font-size:11px;letter-spacing:.3em;margin-top:14px;opacity:.6;
+}
+
+/* small screens tweaks */
+@media (max-width: 700px){
+  .hero{ padding: 84px 18px 40px; }
+  .section{ padding: 60px 18px; }
+  .date-stamp{ margin-top: 22px; }
+  .cta-row{ margin-top: 28px; }
+  .btn{ padding:14px 18px; font-size:12px; }
+  footer{ padding: 40px 18px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Intro / Loader -->
+<div class="intro" id="intro">
+  <div class="pct" id="pct">000</div>
+  <div class="txt">art(e)facts loading…</div>
+</div>
+
+<!-- Grain overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Background gradient -->
+<div class="bg-gradient" aria-hidden="true"></div>
+
+<!-- Animated background canvas (floral lines) -->
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M50 14 C 56 32, 60 42, 80 46 C 60 50, 54 60, 50 86 C 46 60, 40 50, 20 46 C 40 42, 44 32, 50 14 Z"/>
+    <circle cx="50" cy="46" r="3" fill="currentColor"/>
+  </svg>
+</div>
+
+<!-- SVG filters for spray paint -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="sprayPaint" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feMorphology in="displaced" operator="dilate" radius="0.5" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="0.4" result="blurred"/>
+      <feComposite in="blurred" in2="displaced" operator="over"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- Top Nav -->
+<nav class="topnav">
+  <div class="nav-mark">
+    <span class="dot"></span>
+    <span>art(e)facts · 2026</span>
+  </div>
+  <div class="nav-right">
+    <a href="#info" class="nav-hide-sm">Info</a>
+    <a href="#experience" class="nav-hide-sm">Day/Night</a>
+    <a href="https://www.instagram.com/artefacts_festival/" target="_blank" rel="noopener">IG ↗</a>
+    <a href="https://rausgegangen.de/events/artefacts-festival-1/" target="_blank" rel="noopener">Tickets ↗</a>
+  </div>
+</nav>
+
+<!-- Day/Night Toggle -->
+<div class="mode-toggle" id="modeToggle">
+  <span class="slider"></span>
+  <button class="active" data-mode="day">☀ Day</button>
+  <button data-mode="night">☾ Night</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="logo-block">
+      <div class="eyebrow">
+        <span class="ticker">LIVE NOW</span>
+        <span class="blink">●</span>
+        <span>SUPER EARLY BIRD · 5 DAYS LEFT</span>
+      </div>
+
+      <div class="logo-wrap">
+        <h1 class="logo">art(e)facts</h1>
+      </div>
+
+      <div class="logo-meta">
+        <span class="tag48">48H Festival</span>
+        <span class="city">Köln · Park Café</span>
+      </div>
+
+      <div class="date-stamp">
+        <div class="num">18+19</div>
+        <div class="sub">JULY · 2026 · OPEN AIR + INDOOR</div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn" href="https://rausgegangen.de/events/artefacts-festival-1/" target="_blank" rel="noopener">
+          Tickets · Rausgegangen <span class="arrow">→</span>
+        </a>
+        <a class="btn secondary" href="https://www.instagram.com/artefacts_festival/" target="_blank" rel="noopener">
+          @artefacts_festival <span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="three-wrap" id="threeWrap">
+      <canvas id="three"></canvas>
+      <div class="three-corners"><span></span><span></span><span></span><span></span></div>
+      <div class="three-label">↻ DRAG · ROTATE · MOVE</div>
+    </div>
+
+    <div class="sticker s1">2 STAGES · 35H NON-STOP</div>
+    <div class="sticker s2">House · Techno · Art · Skate</div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>art(e)facts <span class="star">✺</span> 48H Festival <span class="star">✺</span> Open Air & Indoor <span class="star">✺</span> 18+19 July 2026 <span class="star">✺</span> Park Café Köln <span class="star">✺</span></span>
+    <span>art(e)facts <span class="star">✺</span> 48H Festival <span class="star">✺</span> Open Air & Indoor <span class="star">✺</span> 18+19 July 2026 <span class="star">✺</span> Park Café Köln <span class="star">✺</span></span>
+  </div>
+</div>
+
+<!-- INFO -->
+<section class="section" id="info">
+  <h2 class="section-h reveal">48 Stunden <em>Kunst</em> & Kultur</h2>
+  <p class="reveal" style="max-width:780px;font-size:clamp(15px,1.8vw,18px);font-weight:700;line-height:1.6;">
+    art(e)facts ist mehr als ein Festival — eine ganzheitliche kulturelle Experience zwischen elektronischer Musik, visueller Kunst und urbaner Subkultur. Zwei Tage, zwei Stages, 35 Stunden Musik ohne Pause. Open Air und Indoor verschmelzen, Tag fließt in Nacht über. Progressive Rhythms, purer House Sound, ein special Live Act — und dazwischen Skate Contests, Open-Air-Kino, Talks, Installationen und Pop-up-Stände. Kuratiert. Underground. Kompromisslos.
+  </p>
+
+  <div class="info-grid">
+    <div class="info-card reveal">
+      <div class="label">↳ Datum</div>
+      <div class="value">18 + 19<br>JULI 2026</div>
+      <div class="extra">Sa 13:00 — So 23:30</div>
+    </div>
+    <div class="info-card reveal">
+      <div class="label">↳ Ort</div>
+      <div class="value">PARK Café<br>Köln</div>
+      <div class="extra">Open Air + Indoor</div>
+    </div>
+    <div class="info-card reveal">
+      <div class="label">↳ Tickets</div>
+      <div class="value">€17 — €65</div>
+      <div class="extra">Super Early Bird live</div>
+    </div>
+    <div class="info-card reveal">
+      <div class="label">↳ Sound</div>
+      <div class="value">House · Techno<br>Progressive</div>
+      <div class="extra">+ Special Live Act</div>
+    </div>
+    <div class="info-card reveal">
+      <div class="label">↳ Line-up</div>
+      <div class="value">Coming<br>Soon ✺</div>
+      <div class="extra">International + Local</div>
+    </div>
+    <div class="info-card reveal">
+      <div class="label">↳ Presented by</div>
+      <div class="value">URBAN<br>DREAMS</div>
+      <div class="extra">+ 15 Partners</div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY/NIGHT SPLIT -->
+<section class="section" id="experience">
+  <h2 class="section-h reveal">Day <em>×</em> Night.</h2>
+  <p class="reveal" style="max-width:780px;font-size:clamp(15px,1.8vw,18px);font-weight:700;line-height:1.6;margin-bottom:30px;">
+    Zwei Welten, ein Festival. Sonnenaufgang bis Sonnenuntergang: Kunst, Skate, Kino, Food. Sundown bis Sonrise: Floors auf, Bass an, Lichter aus.
+  </p>
+
+  <div class="split reveal">
+    <div class="panel day">
+      <svg class="panel-deco" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M100 20 C 120 60, 140 80, 180 100 C 140 110, 120 140, 100 180 C 80 140, 60 110, 20 100 C 60 80, 80 60, 100 20 Z"/>
+        <path d="M100 50 C 110 80, 120 90, 150 100 C 120 105, 110 120, 100 150 C 90 120, 80 105, 50 100 C 80 90, 90 80, 100 50 Z"/>
+      </svg>
+      <div>
+        <div class="pclock">13<span>:</span>00 <span style="font-size:.5em">→</span> 22<span>:</span>00</div>
+        <h3>Day<br>Mode.</h3>
+        <ul>
+          <li>Open-Air-Galerie & Installationen</li>
+          <li>Skate Contest</li>
+          <li>Open-Air-Kino & Filmvorführungen</li>
+          <li>Talks · Panels · Vernissage</li>
+          <li>Food (Michel macht Pizza) & Drinks</li>
+          <li>Pop-up-Stände & Pop-up-Kunst</li>
+        </ul>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin-top:18px;">
+        ▸ Vibrant · Cultural · Social
+      </div>
+    </div>
+
+    <div class="panel night">
+      <svg class="panel-deco" viewBox="0 0 200 200" fill="none" stroke="#ffe600" stroke-width="1.2">
+        <path d="M100 20 C 120 60, 140 80, 180 100 C 140 110, 120 140, 100 180 C 80 140, 60 110, 20 100 C 60 80, 80 60, 100 20 Z"/>
+        <path d="M100 50 C 110 80, 120 90, 150 100 C 120 105, 110 120, 100 150 C 90 120, 80 105, 50 100 C 80 90, 90 80, 100 50 Z"/>
+      </svg>
+      <div>
+        <div class="pclock">22<span>:</span>00 <span style="font-size:.5em">→</span> 13<span>:</span>00</div>
+        <h3>Night<br>Mode.</h3>
+        <ul>
+          <li>2 Stages · Open Air + Indoor</li>
+          <li>35h Musik ohne Pause</li>
+          <li>House · Techno · Progressive</li>
+          <li>Special Live Act</li>
+          <li>International + Local Artists</li>
+          <li>Light Installations & Visuals</li>
+        </ul>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin-top:18px;color:#ffe600;">
+        ▸ Heavy · Hypnotic · Underground
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee 2 -->
+<div class="marquee reverse">
+  <div class="marquee-track">
+    <span>House <span class="star">✺</span> Techno <span class="star">✺</span> Progressive <span class="star">✺</span> Art <span class="star">✺</span> Skate <span class="star">✺</span> Film <span class="star">✺</span> Talks <span class="star">✺</span> Food <span class="star">✺</span></span>
+    <span>House <span class="star">✺</span> Techno <span class="star">✺</span> Progressive <span class="star">✺</span> Art <span class="star">✺</span> Skate <span class="star">✺</span> Film <span class="star">✺</span> Talks <span class="star">✺</span> Food <span class="star">✺</span></span>
+  </div>
+</div>
+
+<!-- PARTNERS -->
+<section class="section">
+  <h2 class="section-h reveal">Partner <em>&</em> Friends.</h2>
+  <p class="reveal" style="max-width:780px;font-weight:700;margin-bottom:30px;">
+    Presented by URBAN DREAMS — supported by:
+  </p>
+  <div class="reveal" style="display:flex;flex-wrap:wrap;gap:10px;">
+    <!-- partner pills -->
+    <span class="partner-pill">Hennessy</span>
+    <span class="partner-pill">Citroën</span>
+    <span class="partner-pill">WDR Cosmo</span>
+    <span class="partner-pill">Cologne Street Market</span>
+    <span class="partner-pill">Elektro Bolder</span>
+    <span class="partner-pill">Fila</span>
+    <span class="partner-pill">Hip-Hop.de</span>
+    <span class="partner-pill">Fyne</span>
+    <span class="partner-pill">Cocodo</span>
+    <span class="partner-pill">Giselle</span>
+    <span class="partner-pill">Rausgegangen</span>
+    <span class="partner-pill">Heimkino</span>
+    <span class="partner-pill">Coziness</span>
+    <span class="partner-pill">Weinpalais</span>
+    <span class="partner-pill">Flugmodus GmbH</span>
+  </div>
+  <style>
+    .partner-pill{
+      font-family:'Archivo Black',sans-serif;
+      font-size:13px;letter-spacing:.06em;
+      padding:10px 16px;
+      border:2px solid var(--ink);
+      background: var(--paper);
+      text-transform:uppercase;
+      transition: transform .2s, background .2s, color .2s;
+      cursor: none;
+    }
+    html.night .partner-pill{ background: rgba(255,230,0,.06); }
+    .partner-pill:hover{
+      background: var(--ink); color: var(--bg);
+      transform: rotate(-2deg) translateY(-2px);
+    }
+    @media (max-width:800px){ .partner-pill{cursor:pointer} }
+  </style>
+</section>
+
+<!-- CTA Block -->
+<section class="section" style="text-align:center;padding-bottom:120px;">
+  <h2 class="section-h reveal" style="font-size:clamp(50px,12vw,160px);">
+    Be<br><em>there.</em>
+  </h2>
+  <div class="reveal" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:24px;">
+    <a class="btn" href="https://rausgegangen.de/events/artefacts-festival-1/" target="_blank" rel="noopener">
+      Get Tickets <span class="arrow">→</span>
+    </a>
+    <a class="btn secondary" href="https://www.instagram.com/artefacts_festival/" target="_blank" rel="noopener">
+      Follow <span class="arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="biglogo">art<span>(e)</span>facts</div>
+      <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;line-height:1.7;">
+        48H Kunst & Kultur<br>
+        18 + 19 Juli 2026<br>
+        Park Café · Köln<br>
+        Presented by Urban Dreams
+      </div>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="https://www.instagram.com/artefacts_festival/" target="_blank" rel="noopener">↳ Instagram</a>
+      <a href="https://rausgegangen.de/events/artefacts-festival-1/" target="_blank" rel="noopener">↳ Tickets</a>
+      <a href="https://maps.google.com/maps?q=50.9478813,6.9749699" target="_blank" rel="noopener">↳ Park Café Map</a>
+    </div>
+    <div>
+      <h4>Info</h4>
+      <a href="#info">↳ About</a>
+      <a href="#experience">↳ Day/Night</a>
+      <a href="#">↳ Line-up · soon</a>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© 2026 art(e)facts festival</span>
+    <span>made with ✺ in cologne</span>
+  </div>
+</footer>
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+/* ====================================================================
+   ART(E)FACTS — INTERACTIONS
+   ==================================================================== */
+
+/* ---------- INTRO LOADER ---------- */
+(function(){
+  const intro = document.getElementById('intro');
+  const pct = document.getElementById('pct');
+  let p = 0;
+  const tick = setInterval(()=>{
+    p += Math.random()*8 + 2;
+    if(p >= 100){ p = 100; clearInterval(tick); setTimeout(()=>intro.classList.add('gone'), 500); }
+    pct.textContent = String(Math.floor(p)).padStart(3,'0');
+  }, 60);
+})();
+
+/* ---------- CUSTOM CURSOR ---------- */
+(function(){
+  if(window.matchMedia('(max-width: 800px)').matches) return;
+  const cursor = document.getElementById('cursor');
+  let cx = window.innerWidth/2, cy = window.innerHeight/2;
+  let tx = cx, ty = cy;
+  window.addEventListener('mousemove', e=>{ tx = e.clientX; ty = e.clientY; });
+  function loop(){
+    cx += (tx - cx) * 0.22;
+    cy += (ty - cy) * 0.22;
+    cursor.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+    requestAnimationFrame(loop);
+  }
+  loop();
+  document.querySelectorAll('a, button, .btn, .partner-pill, .info-card, #three').forEach(el=>{
+    el.addEventListener('mouseenter', ()=> cursor.classList.add('hot'));
+    el.addEventListener('mouseleave', ()=> cursor.classList.remove('hot'));
+  });
+  window.addEventListener('mousedown', ()=> cursor.classList.add('click'));
+  window.addEventListener('mouseup', ()=> cursor.classList.remove('click'));
+})();
+
+/* ---------- DAY / NIGHT TOGGLE ---------- */
+(function(){
+  const buttons = document.querySelectorAll('.mode-toggle button');
+  const root = document.documentElement;
+  buttons.forEach(b=>{
+    b.addEventListener('click', ()=>{
+      buttons.forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      if(b.dataset.mode === 'night'){ root.classList.add('night'); }
+      else{ root.classList.remove('night'); }
+      // event for canvas
+      window.dispatchEvent(new CustomEvent('modechange', { detail: { mode: b.dataset.mode } }));
+    });
+  });
+})();
+
+/* ---------- BACKGROUND CANVAS — floating floral lines ---------- */
+(function(){
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let mx = 0, my = 0, mxRaw = 0, myRaw = 0;
+
+  function resize(){
+    W = canvas.width = window.innerWidth * dpr;
+    H = canvas.height = window.innerHeight * dpr;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', e=>{ mxRaw = e.clientX; myRaw = e.clientY; });
+
+  // Generate "flower" / explosion paths inspired by the artwork
+  const flowers = [];
+  function makeFlower(){
+    const petals = 7 + Math.floor(Math.random()*5);
+    const f = {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      scale: 0.5 + Math.random() * 1.4,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.0028,
+      petals,
+      drift: { x: (Math.random()-0.5)*0.25, y: (Math.random()-0.5)*0.25 },
+      seed: Math.random() * 1000,
+      lineWidth: 0.6 + Math.random()*1.2,
+      pulse: Math.random() * Math.PI * 2,
+    };
+    flowers.push(f);
+  }
+  for(let i=0;i<14;i++) makeFlower();
+
+  function drawFlower(f, t){
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.rotate(f.rot);
+    ctx.scale(f.scale, f.scale);
+    ctx.lineWidth = f.lineWidth * dpr;
+
+    const isNight = document.documentElement.classList.contains('night');
+    ctx.strokeStyle = isNight ? 'rgba(255,230,0,0.55)' : 'rgba(0,0,0,0.55)';
+
+    const pulse = 1 + Math.sin(t * 0.0008 + f.pulse) * 0.06;
+
+    for(let p=0; p<f.petals; p++){
+      const ang = (p / f.petals) * Math.PI * 2;
+      ctx.save();
+      ctx.rotate(ang);
+      ctx.beginPath();
+      // bezier petal
+      const len = 80 * pulse;
+      const w = 22 + Math.sin(t*0.001 + f.seed + p) * 6;
+      ctx.moveTo(0,0);
+      ctx.bezierCurveTo(w, len*0.3, w*0.6, len*0.7, 4, len);
+      ctx.bezierCurveTo(-w*0.6, len*0.7, -w, len*0.3, 0, 0);
+      ctx.stroke();
+
+      // small inner stroke (mirroring graphic)
+      ctx.beginPath();
+      ctx.moveTo(0, 4);
+      ctx.bezierCurveTo(w*0.5, len*0.25, w*0.3, len*0.5, 2, len*0.7);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+    // center splash lines
+    for(let p=0; p<f.petals*2; p++){
+      const ang = (p / (f.petals*2)) * Math.PI * 2 + t*0.0001;
+      const l = 6 + Math.sin(t*0.002 + p) * 4;
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.lineTo(Math.cos(ang)*l, Math.sin(ang)*l);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+
+    // smooth mouse
+    mx += (mxRaw*dpr - mx) * 0.04;
+    my += (myRaw*dpr - my) * 0.04;
+
+    flowers.forEach((f,i)=>{
+      // drift + parallax to mouse
+      f.x += f.drift.x;
+      f.y += f.drift.y;
+      f.rot += f.rotSpeed;
+
+      // wrap
+      if(f.x < -200) f.x = W + 200;
+      if(f.x > W + 200) f.x = -200;
+      if(f.y < -200) f.y = H + 200;
+      if(f.y > H + 200) f.y = -200;
+
+      // mouse parallax (different depths)
+      const depth = (i % 5) * 0.005;
+      const px = (mx - W/2) * depth;
+      const py = (my - H/2) * depth;
+      const fcopy = { ...f, x: f.x + px, y: f.y + py };
+      drawFlower(fcopy, t);
+    });
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- THREE.JS — abstract floating mesh ---------- */
+(function(){
+  const wrap = document.getElementById('threeWrap');
+  const canvas = document.getElementById('three');
+  if(!wrap || !canvas || typeof THREE === 'undefined') return;
+
+  const scene = new THREE.Scene();
+  let w = wrap.clientWidth, h = wrap.clientHeight;
+  const camera = new THREE.PerspectiveCamera(45, w/h, 0.1, 100);
+  camera.position.set(0, 0, 6);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w, h, false);
+
+  // Group
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Main wireframe icosahedron — bold abstract form
+  const ico = new THREE.IcosahedronGeometry(1.7, 1);
+  const wire = new THREE.LineSegments(
+    new THREE.WireframeGeometry(ico),
+    new THREE.LineBasicMaterial({ color: 0x000000, linewidth: 2 })
+  );
+  group.add(wire);
+
+  // Inner: small spiky form
+  const inner = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.85, 0),
+    new THREE.MeshBasicMaterial({ color: 0xff3a1a, wireframe: true })
+  );
+  group.add(inner);
+
+  // Outer "flower" — 7 elongated cones radiating outward
+  const petals = new THREE.Group();
+  const petalCount = 9;
+  for(let i = 0; i < petalCount; i++){
+    const geo = new THREE.ConeGeometry(0.18, 1.6, 5, 1, true);
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0x000000, wireframe: true, transparent: true, opacity: 0.85
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    const a = (i / petalCount) * Math.PI * 2;
+    const r = 2.0;
+    mesh.position.set(Math.cos(a) * r, Math.sin(a) * r, (i%2)? 0.4 : -0.4);
+    mesh.lookAt(0,0,0);
+    mesh.rotateX(Math.PI/2);
+    petals.add(mesh);
+  }
+  group.add(petals);
+
+  // Particles around
+  const particleGeo = new THREE.BufferGeometry();
+  const pCount = 220;
+  const positions = new Float32Array(pCount*3);
+  for(let i = 0; i<pCount; i++){
+    const r = 2.6 + Math.random()*1.2;
+    const th = Math.random()*Math.PI*2;
+    const ph = Math.acos(2*Math.random()-1);
+    positions[i*3] = r*Math.sin(ph)*Math.cos(th);
+    positions[i*3+1] = r*Math.sin(ph)*Math.sin(th);
+    positions[i*3+2] = r*Math.cos(ph);
+  }
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const particles = new THREE.Points(particleGeo, new THREE.PointsMaterial({
+    color: 0x000000, size: 0.04, transparent: true, opacity: 0.7
+  }));
+  group.add(particles);
+
+  // Mouse / touch interaction
+  let targetRX = 0, targetRY = 0;
+  let curRX = 0, curRY = 0;
+  let isDown = false, lastX=0, lastY=0, dragRY=0, dragRX=0;
+
+  function pointerMove(e){
+    const rect = wrap.getBoundingClientRect();
+    const cx = (e.touches?e.touches[0].clientX:e.clientX);
+    const cy = (e.touches?e.touches[0].clientY:e.clientY);
+    const nx = ((cx - rect.left) / rect.width) * 2 - 1;
+    const ny = ((cy - rect.top) / rect.height) * 2 - 1;
+    if(isDown){
+      dragRY += (cx - lastX) * 0.005;
+      dragRX += (cy - lastY) * 0.005;
+      lastX = cx; lastY = cy;
+    }
+    targetRY = nx * 0.7 + dragRY;
+    targetRX = ny * 0.5 + dragRX;
+  }
+  // Whole-page mousemove for ambient response
+  window.addEventListener('mousemove', e=>{
+    if(!isDown){
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      targetRY = nx * 0.7 + dragRY;
+      targetRX = ny * 0.5 + dragRX;
+    }
+  });
+  canvas.addEventListener('mousedown', e=>{ isDown=true; lastX=e.clientX; lastY=e.clientY; });
+  window.addEventListener('mouseup', ()=> isDown=false );
+  canvas.addEventListener('touchstart', e=>{ isDown=true; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; }, {passive:true});
+  canvas.addEventListener('touchmove', e=>{ pointerMove(e); }, {passive:true});
+  canvas.addEventListener('touchend', ()=> isDown=false );
+
+  // Mode change — recolor materials
+  function applyMode(){
+    const isNight = document.documentElement.classList.contains('night');
+    wire.material.color.setHex( isNight ? 0xffe600 : 0x000000 );
+    inner.material.color.setHex( isNight ? 0xff2d5e : 0xff3a1a );
+    petals.children.forEach(p => p.material.color.setHex( isNight ? 0xffe600 : 0x000000 ));
+    particles.material.color.setHex( isNight ? 0xffe600 : 0x000000 );
+  }
+  applyMode();
+  window.addEventListener('modechange', applyMode);
+
+  // Animate
+  const clock = new THREE.Clock();
+  function animate(){
+    const dt = clock.getDelta();
+    const t = clock.getElapsedTime();
+
+    // base rotation loop
+    group.rotation.y += dt * 0.18;
+    group.rotation.x += dt * 0.06;
+
+    // mouse-influenced extra rotation
+    curRY += (targetRY - curRY) * 0.06;
+    curRX += (targetRX - curRX) * 0.06;
+    group.rotation.y += (curRY - group.rotation.y) * 0.0; // base loop dominant
+    group.position.x = curRY * 0.3;
+    group.position.y = -curRX * 0.3;
+
+    // pulse
+    const pulse = 1 + Math.sin(t * 1.4) * 0.05;
+    inner.scale.setScalar(pulse);
+    petals.rotation.z = t * 0.15;
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // resize
+  function resize(){
+    w = wrap.clientWidth; h = wrap.clientHeight;
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  }
+  window.addEventListener('resize', resize);
+  setTimeout(resize, 100);
+})();
+
+/* ---------- SCROLL REVEAL ---------- */
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ---------- KEYBOARD: D / N for mode ---------- */
+window.addEventListener('keydown', e=>{
+  if(e.key === 'd' || e.key === 'D') document.querySelector('[data-mode="day"]').click();
+  if(e.key === 'n' || e.key === 'N') document.querySelector('[data-mode="night"]').click();
+});
+</script>
+</body>
+</html>
